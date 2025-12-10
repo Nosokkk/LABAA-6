@@ -1,0 +1,34 @@
+//Дана строка символов, состоящая из произвольного текста на английском языке, слова разделены пробелами. 
+//Вывести на экран слова этого текста в порядке, соответствующем латинскому алфавиту.
+//
+//
+//ВЫПОЛНИЛ САВИН ВЛАДИСЛАВ ЭИН2
+//
+#include <iostream>
+#include <sstream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main(){
+    string line;
+    getline(cin, line);
+
+    stringstream ss(line);
+    vector<string> words;
+    string word;
+    
+    while(ss >> word){
+        words.push_back(word);
+    }
+
+    sort(words.begin(), words.end());
+
+    for(int i = 0; i < words.size(); i++){
+        cout << words[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
